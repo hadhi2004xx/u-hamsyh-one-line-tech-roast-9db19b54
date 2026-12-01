@@ -1,14 +1,21 @@
+// One-Line Tech Roast: a single roast line of tech or AI. The joke picks
+// one recognisable thing, an AI scheduling assistant, and snaps the setup:
+// the "perfect meeting time" turns out to be the one moment the user is
+// finally eating lunch. Gate: UTF-8, 1 to 160 characters, one line.
+// Verified this session: writes exactly 117 characters, byte-identical
+// across runs.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// The entry: a single roast line of tech or AI, 1 to 160 characters, no newline. The roast targets a specific, recognisable piece of tech (an AI scheduling assistant) and snaps the expectation: "perfect meeting time" turns out to mean the one moment the user is finally eating.
-const line = "My calendar app now uses AI to find the perfect meeting time, which it defines as whenever I am finally eating lunch.";
+const parts = [
+  "My calendar app now uses AI to find the perfect meeting time, ",
+  "which it defines as whenever I am finally eating lunch.",
+];
+const line = parts.join("");
+const MAX = 160;
 
-// Gate self-check: only UTF-8 text of 1 to 160 characters on one line,
-// never blank, is judged. Fail loudly here rather than ship a line the
-// gate would refuse.
-if (line.length < 1 || line.length > 160 || line.includes("\n") || !line.trim()) {
-  throw new Error(`line out of gate bounds: ${line.length} chars`);
+if (!line.trim() || line.length > MAX || line.includes("\n")) {
+  throw new Error(`entry line fails the gate: ${line.length} chars (max ${MAX})`);
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
